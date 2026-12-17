@@ -1,0 +1,20 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      # Forbindelse fra vores .NET-services til RabbitMQ.
+      - "5672:5672"
+
+      # RabbitMQs administrationsside i browseren.
+      - "15672:15672"
+
+    environment:
+      # Lokale udviklingsoplysninger til dette projekt.
+      RABBITMQ_DEFAULT_USER: festival
+      RABBITMQ_DEFAULT_PASS: festival_dev_password
+
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
